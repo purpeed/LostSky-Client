@@ -1,0 +1,63 @@
+{
+  "name": "lostsky-client",
+  "version": "1.0.0",
+  "description": "LostSky Client - Electron edition",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "node build.js",
+    "installer": "node make-installer.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "client.lostsky.app",
+    "productName": "LostSky Client",
+    "copyright": "LostSky Client",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist/installer"
+    },
+    "win": {
+      "icon": "lostsky.ico",
+      "executableName": "LostSkyClient",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LostSky Client",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "lostsky.ico",
+      "uninstallerIcon": "lostsky.ico",
+      "installerHeaderIcon": "lostsky.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "uninstallDisplayName": "LostSky Client",
+      "artifactName": "LostSkyClient-Setup-${version}.${ext}",
+      "include": "build/installer.nsh",
+      "displayLanguageSelector": false,
+      "language": "1033"
+    }
+  },
+  "optionalDependencies": {
+    "resedit": "*",
+    "rcedit": "*"
+  },
+  "author": "LostSky Client"
+}

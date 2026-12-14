@@ -1,0 +1,66 @@
+/* LostSky "Aurora" skin - loaded after style.css; only restyles, all behaviour stays in the JS. Colours come from the active theme variables. */
+:root { --r: 14px; --glass: color-mix(in srgb, var(--surface) 74%, transparent); --edge: color-mix(in srgb, var(--line) 78%, #fff 8%); --glow: color-mix(in srgb, var(--accent) 38%, transparent); }
+body { font-family: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif; letter-spacing: .005em; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 35%, var(--raised)); border-radius: 99px; }
+
+/* wallpaper: lighter tint at the top, deeper at the bottom, plus a soft accent bloom */
+#bgart::after { background: radial-gradient(900px 500px at 78% -10%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%), linear-gradient(color-mix(in srgb, var(--bg) 52%, transparent), color-mix(in srgb, var(--bg) 84%, transparent) 70%, var(--bg)); }
+
+/* title bar + tabs */
+#tb { background: var(--surface); border-bottom: 1px solid transparent; box-shadow: 0 1px 0 var(--line), 0 6px 18px #0004; }
+#tb::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .55; }
+.brand2 b { letter-spacing: .22em; font-size: 12px; }
+.beta { border-radius: 99px; padding: 1px 8px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent2); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+#tb [data-p] { border-radius: 99px; padding: 5px 14px; color: var(--text); transition: background .15s, color .15s; }
+#tb [data-p]:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--hi); }
+#tb [data-p].on { background: color-mix(in srgb, var(--accent) 26%, transparent); color: var(--hi); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+
+/* floating glass sidebar */
+#shell { gap: 14px; padding: 14px 0 0 14px; }
+body:not(.nowall) #side, #side { margin: 0 0 14px; border: 1px solid var(--edge); border-radius: 18px; background: var(--glass); backdrop-filter: blur(22px) saturate(1.35); box-shadow: 0 10px 34px #0005; }
+.sacc, .sl, .si { border-radius: 11px; }
+.si.on { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #000)); box-shadow: 0 6px 18px var(--glow); }
+#sp { height: 60px; border-radius: 15px; background: linear-gradient(135deg, var(--accent2), var(--accent) 55%, color-mix(in srgb, var(--accent) 70%, #000)); box-shadow: 0 10px 26px var(--glow), inset 0 1px 0 #fff4; }
+#sp b { letter-spacing: .2em; font-size: 15px; }
+#sp:hover { filter: brightness(1.1); } #sp.red { background: linear-gradient(135deg, #ff6b83, var(--red)); box-shadow: 0 10px 26px #d9475f55; }
+
+/* main area */
+#app { border-radius: 18px 0 0 0; }
+#view { padding: 20px 34px 34px; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -.015em; }
+h2 { display: flex; align-items: center; gap: 9px; color: var(--hi); opacity: .9; }
+h2::before { content: ""; width: 4px; height: 13px; border-radius: 4px; background: linear-gradient(var(--accent2), var(--accent)); }
+.sub { color: var(--text); }
+
+/* cards: frosted glass with an accent edge on hover */
+.card, .feature, .nw, .th, .crow, .shot, .notice, .mrow { border-radius: var(--r); border: 1px solid var(--edge); background: var(--glass); backdrop-filter: blur(14px) saturate(1.25); box-shadow: 0 4px 16px #0003; }
+.inst:hover, .res:hover, .nw:hover, .th:hover, .crow:hover { border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); box-shadow: 0 8px 26px #0005, 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); background: color-mix(in srgb, var(--raised) 70%, transparent); }
+.th { border-width: 2px; } .th.on, .th.sel { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+.feature .pic, .nw .pic { border-radius: 10px; box-shadow: 0 6px 20px #0005; }
+.ic, .ph { border-radius: 11px; }
+.chip, .pill { border-radius: 99px; background: color-mix(in srgb, var(--accent) 14%, var(--raised)); color: var(--hi); padding: 2px 10px; }
+
+/* buttons + inputs */
+.btn { border-radius: 11px; padding: 9px 18px; background: linear-gradient(135deg, var(--accent2), var(--accent)); box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); transition: filter .15s; }
+.btn:hover { filter: brightness(1.1); background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+.btn.g { background: var(--glass); box-shadow: inset 0 0 0 1px var(--edge); } .btn.g:hover { background: color-mix(in srgb, var(--accent) 20%, var(--raised)); }
+.btn.red { box-shadow: none; }
+.ib { border-radius: 10px; }
+input:not([type]), input[type=text], input[type=number], select, textarea { border-radius: 11px; background: color-mix(in srgb, var(--raised) 72%, transparent); border: 1px solid var(--edge); padding: 9px 14px; transition: border-color .15s, box-shadow .15s; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--glow); }
+.seg button { border-radius: 10px; } .seg button.on { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+.sw span, .cbx i { border-radius: 99px; }
+
+/* dialogs + toast */
+.ov { background: #0008; backdrop-filter: blur(6px); }
+.md { border-radius: 20px; border: 1px solid var(--edge); background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(24px); box-shadow: 0 24px 70px #000a; }
+#toast { border-radius: 99px; padding: 10px 20px; border: 1px solid var(--edge); box-shadow: 0 10px 30px #0007, 0 0 0 1px var(--glow); }
+#status { background: var(--glass); backdrop-filter: blur(14px); }
+
+/* splash card */
+#splash .sc { border-radius: 24px; box-shadow: 0 30px 80px #000b, 0 0 0 1px var(--glow); }
+#splash .arc { border-top-color: var(--accent2); filter: drop-shadow(0 0 8px var(--accent)); }
+
+/* low-power: Settings > Smooth Animations off also drops the blur */
+body.noanim #side, body.noanim .card, body.noanim .feature, body.noanim .nw, body.noanim .th, body.noanim .crow, body.noanim .shot, body.noanim .notice, body.noanim .mrow, body.noanim .md, body.noanim #status, body.noanim .ov { backdrop-filter: none; }
+body.noanim #side, body.noanim .card, body.noanim .feature, body.noanim .nw, body.noanim .th, body.noanim .crow, body.noanim .notice, body.noanim .mrow { background: var(--surface); }

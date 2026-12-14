@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "name": "PvPHQ",
+      "ip": ["pvphq.net", "play.pvphq.net"],
+      "icon": "https://example.com/pvphq-icon.png"
+    }
+  ]
+}
